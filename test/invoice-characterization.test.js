@@ -18,7 +18,7 @@ test('invoice reproduces the order ledger total and GST breakdown', () => {
   assert.equal(figures.rows[0].gstPercent, 5);
 });
 
-test('CURRENT BEHAVIOUR: invoice used to show recalculated mismatch warning', () => {
+test('rendered invoice shows the billed total without a mismatch warning', () => {
   const html = invoice.render(order);
   assert.match(html, /Invoice Total<\/td><td class="r">₹945\.00/);
   assert.doesNotMatch(html, /Accountant Reconciliation Notice/);
